@@ -1,0 +1,164 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SheVerse design system — editorial public-service.
+ * Dark plum canvas, cream type, coral signal, emergency red.
+ * All colors in oklch/hsl tokens; never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-plum: var(--plum);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-coral: var(--coral);
+  --color-emergency: var(--emergency);
+  --color-on-emergency: var(--on-emergency);
+  --color-lilac: var(--lilac);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Light purple system: lavender canvas, iris accent, deep violet ink. */
+  --plum: hsl(280 60% 99%);
+  --ink: hsl(276 52% 96.5%);
+  --cream: hsl(272 40% 20%);
+  --coral: hsl(272 72% 54%);
+  --lilac: hsl(276 62% 90%);
+  --emergency: hsl(348 76% 60%);
+  --on-emergency: hsl(300 60% 99%);
+
+  --background: var(--plum);
+  --foreground: var(--cream);
+  --card: var(--ink);
+  --card-foreground: var(--cream);
+  --popover: var(--ink);
+  --popover-foreground: var(--cream);
+  --primary: var(--coral);
+  --primary-foreground: hsl(300 60% 99%);
+  --secondary: var(--lilac);
+  --secondary-foreground: var(--cream);
+  --muted: hsl(276 48% 94%);
+  --muted-foreground: hsl(272 20% 45%);
+  --accent: var(--coral);
+  --accent-foreground: hsl(300 60% 99%);
+  --destructive: var(--emergency);
+  --destructive-foreground: var(--on-emergency);
+  --border: hsl(278 40% 88%);
+  --input: hsl(278 40% 88%);
+  --ring: var(--coral);
+
+  --gradient-iris: linear-gradient(135deg, hsl(272 72% 54%), hsl(300 68% 62%));
+  --gradient-veil: linear-gradient(180deg, hsl(280 70% 97%), hsl(276 52% 93%));
+  --shadow-soft: 0 18px 50px -24px hsl(272 60% 40% / 0.28);
+  --shadow-lift: 0 28px 70px -30px hsl(272 60% 40% / 0.4);
+
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 hsl(348 78% 66% / 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 24px hsl(348 78% 66% / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(348 78% 66% / 0);
+  }
+}
+
+@utility animate-rise {
+  animation: slide-up 0.8s var(--ease-out-expo) both;
+}
+
+@utility pulse-emergency {
+  animation: pulse-red 2s infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--lilac);
+    color: var(--cream);
+  }
+}
+
+@utility gradient-iris {
+  background-image: var(--gradient-iris);
+}
+
+@utility gradient-veil {
+  background-image: var(--gradient-veil);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility text-iris {
+  background-image: var(--gradient-iris);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
