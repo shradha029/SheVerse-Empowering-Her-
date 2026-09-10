@@ -63,26 +63,7 @@ function Home() {
               A unified support platform for women. Emergency response, official legal data and
               anonymous reporting integrated into a single heartbeat.
             </p>
-            <div id="download" className="flex flex-wrap gap-4">
-              <div className="flex items-center gap-3 rounded-2xl border border-border bg-card px-6 py-4 shadow-soft">
-                <span className="h-8 w-8 rounded-full gradient-iris" />
-                <span className="block">
-                  <span className="block text-[10px] uppercase tracking-widest text-muted-foreground">
-                    Available on
-                  </span>
-                  <span className="block font-bold">App Store</span>
-                </span>
-              </div>
-              <div className="flex items-center gap-3 rounded-2xl border border-border bg-card px-6 py-4 shadow-soft">
-                <span className="h-8 w-8 rounded-full gradient-iris" />
-                <span className="block">
-                  <span className="block text-[10px] uppercase tracking-widest text-muted-foreground">
-                    Get it on
-                  </span>
-                  <span className="block font-bold">Google Play</span>
-                </span>
-              </div>
-            </div>
+            
             <div className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border pt-8">
               {[
                 { value: "< 5s", label: "SOS dispatch" },
