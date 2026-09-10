@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { VoiceInput } from "@/components/VoiceInput";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/report")({
+export const Route = createFileRoute("/_authenticated/report")({
   head: () => ({
     meta: [
       { title: "Report a Concern by Voice or Text — SheVerse" },

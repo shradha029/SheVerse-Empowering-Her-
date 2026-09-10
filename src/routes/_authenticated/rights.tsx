@@ -11,7 +11,7 @@ import { legalAreas, legalTopics, type LegalTopic } from "@/lib/legal-library";
 import { fetchLegalBrief } from "@/lib/live-data.functions";
 import { useLanguage } from "@/lib/use-language";
 
-export const Route = createFileRoute("/rights")({
+export const Route = createFileRoute("/_authenticated/rights")({
   head: () => ({
     meta: [
       { title: "Women's Legal Rights in India — Live Official Briefs | SheVerse" },

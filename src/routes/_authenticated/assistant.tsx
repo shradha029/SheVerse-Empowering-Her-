@@ -11,7 +11,7 @@ import { languageName } from "@/lib/languages";
 import { askOfficialAssistant, type AssistantSource } from "@/lib/live-data.functions";
 import { useLanguage } from "@/lib/use-language";
 
-export const Route = createFileRoute("/assistant")({
+export const Route = createFileRoute("/_authenticated/assistant")({
   head: () => ({
     meta: [
       { title: "Ask SheVerse — Live Government Data Assistant" },

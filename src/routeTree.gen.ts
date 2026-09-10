@@ -11,15 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as NearbyRouteImport } from './routes/nearby'
-import { Route as ReportRouteImport } from './routes/report'
-import { Route as RightsRouteImport } from './routes/rights'
-import { Route as SafetyRouteImport } from './routes/safety'
+import { Route as AuthenticatedAssistantRouteImport } from './routes/_authenticated/assistant'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as ModulesIndexRouteImport } from './routes/modules.index'
-import { Route as ModulesSlugRouteImport } from './routes/modules.$slug'
+import { Route as AuthenticatedNearbyRouteImport } from './routes/_authenticated/nearby'
+import { Route as AuthenticatedReportRouteImport } from './routes/_authenticated/report'
+import { Route as AuthenticatedRightsRouteImport } from './routes/_authenticated/rights'
+import { Route as AuthenticatedSafetyRouteImport } from './routes/_authenticated/safety'
+import { Route as AuthenticatedModulesIndexRouteImport } from './routes/_authenticated/modules.index'
+import { Route as AuthenticatedModulesSlugRouteImport } from './routes/_authenticated/modules.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,141 +30,136 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AssistantRoute = AssistantRouteImport.update({
-  id: '/assistant',
-  path: '/assistant',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NearbyRoute = NearbyRouteImport.update({
-  id: '/nearby',
-  path: '/nearby',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportRoute = ReportRouteImport.update({
-  id: '/report',
-  path: '/report',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RightsRoute = RightsRouteImport.update({
-  id: '/rights',
-  path: '/rights',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SafetyRoute = SafetyRouteImport.update({
-  id: '/safety',
-  path: '/safety',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAssistantRoute = AuthenticatedAssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ModulesIndexRoute = ModulesIndexRouteImport.update({
-  id: '/modules/',
-  path: '/modules/',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedNearbyRoute = AuthenticatedNearbyRouteImport.update({
+  id: '/nearby',
+  path: '/nearby',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ModulesSlugRoute = ModulesSlugRouteImport.update({
-  id: '/modules/$slug',
-  path: '/modules/$slug',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedReportRoute = AuthenticatedReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRightsRoute = AuthenticatedRightsRouteImport.update({
+  id: '/rights',
+  path: '/rights',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSafetyRoute = AuthenticatedSafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedModulesIndexRoute =
+  AuthenticatedModulesIndexRouteImport.update({
+    id: '/modules/',
+    path: '/modules/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedModulesSlugRoute =
+  AuthenticatedModulesSlugRouteImport.update({
+    id: '/modules/$slug',
+    path: '/modules/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
-  '/nearby': typeof NearbyRoute
-  '/report': typeof ReportRoute
-  '/rights': typeof RightsRoute
-  '/safety': typeof SafetyRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/modules/$slug': typeof ModulesSlugRoute
-  '/modules/': typeof ModulesIndexRoute
+  '/nearby': typeof AuthenticatedNearbyRoute
+  '/report': typeof AuthenticatedReportRoute
+  '/rights': typeof AuthenticatedRightsRoute
+  '/safety': typeof AuthenticatedSafetyRoute
+  '/modules/$slug': typeof AuthenticatedModulesSlugRoute
+  '/modules/': typeof AuthenticatedModulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
-  '/nearby': typeof NearbyRoute
-  '/report': typeof ReportRoute
-  '/rights': typeof RightsRoute
-  '/safety': typeof SafetyRoute
+  '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/modules/$slug': typeof ModulesSlugRoute
-  '/modules': typeof ModulesIndexRoute
+  '/nearby': typeof AuthenticatedNearbyRoute
+  '/report': typeof AuthenticatedReportRoute
+  '/rights': typeof AuthenticatedRightsRoute
+  '/safety': typeof AuthenticatedSafetyRoute
+  '/modules/$slug': typeof AuthenticatedModulesSlugRoute
+  '/modules': typeof AuthenticatedModulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/assistant': typeof AssistantRoute
   '/auth': typeof AuthRoute
-  '/nearby': typeof NearbyRoute
-  '/report': typeof ReportRoute
-  '/rights': typeof RightsRoute
-  '/safety': typeof SafetyRoute
+  '/_authenticated/assistant': typeof AuthenticatedAssistantRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/modules/$slug': typeof ModulesSlugRoute
-  '/modules/': typeof ModulesIndexRoute
+  '/_authenticated/nearby': typeof AuthenticatedNearbyRoute
+  '/_authenticated/report': typeof AuthenticatedReportRoute
+  '/_authenticated/rights': typeof AuthenticatedRightsRoute
+  '/_authenticated/safety': typeof AuthenticatedSafetyRoute
+  '/_authenticated/modules/$slug': typeof AuthenticatedModulesSlugRoute
+  '/_authenticated/modules/': typeof AuthenticatedModulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/assistant'
     | '/auth'
+    | '/assistant'
+    | '/dashboard'
     | '/nearby'
     | '/report'
     | '/rights'
     | '/safety'
-    | '/dashboard'
     | '/modules/$slug'
     | '/modules/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/assistant'
     | '/auth'
+    | '/assistant'
+    | '/dashboard'
     | '/nearby'
     | '/report'
     | '/rights'
     | '/safety'
-    | '/dashboard'
     | '/modules/$slug'
     | '/modules'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
-    | '/assistant'
     | '/auth'
-    | '/nearby'
-    | '/report'
-    | '/rights'
-    | '/safety'
+    | '/_authenticated/assistant'
     | '/_authenticated/dashboard'
-    | '/modules/$slug'
-    | '/modules/'
+    | '/_authenticated/nearby'
+    | '/_authenticated/report'
+    | '/_authenticated/rights'
+    | '/_authenticated/safety'
+    | '/_authenticated/modules/$slug'
+    | '/_authenticated/modules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AssistantRoute: typeof AssistantRoute
   AuthRoute: typeof AuthRoute
-  NearbyRoute: typeof NearbyRoute
-  ReportRoute: typeof ReportRoute
-  RightsRoute: typeof RightsRoute
-  SafetyRoute: typeof SafetyRoute
-  ModulesSlugRoute: typeof ModulesSlugRoute
-  ModulesIndexRoute: typeof ModulesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -183,13 +178,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/assistant': {
-      id: '/assistant'
-      path: '/assistant'
-      fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -197,33 +185,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/nearby': {
-      id: '/nearby'
-      path: '/nearby'
-      fullPath: '/nearby'
-      preLoaderRoute: typeof NearbyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/report': {
-      id: '/report'
-      path: '/report'
-      fullPath: '/report'
-      preLoaderRoute: typeof ReportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rights': {
-      id: '/rights'
-      path: '/rights'
-      fullPath: '/rights'
-      preLoaderRoute: typeof RightsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/safety': {
-      id: '/safety'
-      path: '/safety'
-      fullPath: '/safety'
-      preLoaderRoute: typeof SafetyRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/assistant': {
+      id: '/_authenticated/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AuthenticatedAssistantRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
@@ -232,29 +199,71 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/modules/': {
-      id: '/modules/'
+    '/_authenticated/nearby': {
+      id: '/_authenticated/nearby'
+      path: '/nearby'
+      fullPath: '/nearby'
+      preLoaderRoute: typeof AuthenticatedNearbyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/report': {
+      id: '/_authenticated/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof AuthenticatedReportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rights': {
+      id: '/_authenticated/rights'
+      path: '/rights'
+      fullPath: '/rights'
+      preLoaderRoute: typeof AuthenticatedRightsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/safety': {
+      id: '/_authenticated/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof AuthenticatedSafetyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/modules/': {
+      id: '/_authenticated/modules/'
       path: '/modules'
       fullPath: '/modules/'
-      preLoaderRoute: typeof ModulesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedModulesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/modules/$slug': {
-      id: '/modules/$slug'
+    '/_authenticated/modules/$slug': {
+      id: '/_authenticated/modules/$slug'
       path: '/modules/$slug'
       fullPath: '/modules/$slug'
-      preLoaderRoute: typeof ModulesSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedModulesSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAssistantRoute: typeof AuthenticatedAssistantRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedNearbyRoute: typeof AuthenticatedNearbyRoute
+  AuthenticatedReportRoute: typeof AuthenticatedReportRoute
+  AuthenticatedRightsRoute: typeof AuthenticatedRightsRoute
+  AuthenticatedSafetyRoute: typeof AuthenticatedSafetyRoute
+  AuthenticatedModulesSlugRoute: typeof AuthenticatedModulesSlugRoute
+  AuthenticatedModulesIndexRoute: typeof AuthenticatedModulesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAssistantRoute: AuthenticatedAssistantRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedNearbyRoute: AuthenticatedNearbyRoute,
+  AuthenticatedReportRoute: AuthenticatedReportRoute,
+  AuthenticatedRightsRoute: AuthenticatedRightsRoute,
+  AuthenticatedSafetyRoute: AuthenticatedSafetyRoute,
+  AuthenticatedModulesSlugRoute: AuthenticatedModulesSlugRoute,
+  AuthenticatedModulesIndexRoute: AuthenticatedModulesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -263,14 +272,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AssistantRoute: AssistantRoute,
   AuthRoute: AuthRoute,
-  NearbyRoute: NearbyRoute,
-  ReportRoute: ReportRoute,
-  RightsRoute: RightsRoute,
-  SafetyRoute: SafetyRoute,
-  ModulesSlugRoute: ModulesSlugRoute,
-  ModulesIndexRoute: ModulesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

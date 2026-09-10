@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getModule, modules, type ModuleEntry } from "@/lib/modules";
 
-export const Route = createFileRoute("/modules/$slug")({
+export const Route = createFileRoute("/_authenticated/modules/$slug")({
   loader: ({ params }) => {
     const module = getModule(params.slug);
     if (!module) throw notFound();

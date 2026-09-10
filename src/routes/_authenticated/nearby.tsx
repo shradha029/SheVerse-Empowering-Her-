@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { findNearbyHelp, type NearbyPlace } from "@/lib/live-data.functions";
 
-export const Route = createFileRoute("/nearby")({
+export const Route = createFileRoute("/_authenticated/nearby")({
   head: () => ({
     meta: [
       { title: "Nearby Police Stations & Hospitals — SheVerse" },

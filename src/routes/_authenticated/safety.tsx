@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
-export const Route = createFileRoute("/safety")({
+export const Route = createFileRoute("/_authenticated/safety")({
   head: () => ({
     meta: [
       { title: "Safety & Emergency SOS — SheVerse" },

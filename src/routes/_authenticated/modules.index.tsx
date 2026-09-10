@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { modules } from "@/lib/modules";
 
-export const Route = createFileRoute("/modules/")({
+export const Route = createFileRoute("/_authenticated/modules/")({
   head: () => ({
     meta: [
       { title: "All Twelve Modules — SheVerse" },
